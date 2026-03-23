@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>じゅんきサッカー道場｜オンラインサッカースクール</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue-dark:   #0e3a82;
+  --blue-deep:   #1a4fa0;
+  --blue-mid:    #2d72d2;
+  --blue-light:  #5b9bd5;
+  --blue-pale:   #deeaf8;
+  --blue-softer: #eef5fc;
+  --blue-bg:     #1c3d7a;
+  --accent:      #f7a800;
+  --accent-soft: #fff8e6;
+  --red:         #e03030;
+  --green:       #2aa84a;
+  --text-dark:   #1e2a3a;
+  --text-mid:    #3d4f63;
+  --text-soft:   #6b7f96;
+  --white:       #ffffff;
+  --cream:       #fdfaf5;
+  --off-white:   #f5f8fd;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 14.5px;
+  color: var(--text-dark);
+  background: var(--cream);
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 60px;
+}
+img { max-width: 100%; display: block; border-radius: 10px; }
+
+/* ── UTILITY ── */
+.center { text-align: center; }
+.hl { background: linear-gradient(transparent 55%, rgba(247,168,0,0.4) 55%); font-weight: 700; }
+.hl-blue { background: linear-gradient(transparent 55%, rgba(91,155,213,0.35) 55%); }
+.hl-red { color: var(--red); font-weight: 700; }
+.bold { font-weight: 700; }
+.big { font-size: 17px; font-weight: 700; line-height: 1.6; }
+section { padding: 36px 18px; }
+
+/* ── LABEL ── */
+.lbl {
+  display: inline-block;
+  font-size: 10px; font-weight: 700; letter-spacing: .12em;
+  background: var(--blue-pale); color: var(--blue-mid);
+  padding: 3px 14px; border-radius: 20px; margin-bottom: 10px;
+}
+.lbl-white {
+  background: rgba(255,255,255,.2); color: rgba(255,255,255,.92);
+}
+.lbl-accent { background: var(--accent-soft); color: #b07a00; }
+
+/* ── HEADINGS ── */
+h2 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 20px; font-weight: 700;
+  color: var(--blue-deep); line-height: 1.6; margin-bottom: 14px;
+}
+h3 { font-size: 16px; font-weight: 700; color: var(--blue-deep); margin-bottom: 8px; line-height: 1.5; }
+p { color: var(--text-mid); margin-bottom: 12px; }
+p:last-child { margin-bottom: 0; }
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(160deg, #0e3a82 0%, #1a4fa0 50%, #2d72d2 100%);
+  padding: 36px 18px 44px; text-align: center; position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-eyebrow {
+  font-size: 11px; color: rgba(255,255,255,.8);
+  background: rgba(255,255,255,.15); border-radius: 20px;
+  padding: 3px 14px; display: inline-block; margin-bottom: 16px; letter-spacing: .1em;
+}
+.hero h1 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 21px; font-weight: 700; color: #fff;
+  line-height: 1.65; margin-bottom: 18px;
+  text-shadow: 0 1px 8px rgba(0,0,0,.2);
+}
+.hero h1 em {
+  font-style: normal;
+  background: linear-gradient(transparent 55%, rgba(247,168,0,.45) 55%);
+}
+.hero-sub {
+  color: rgba(255,255,255,.85); font-size: 13px; line-height: 1.9; margin-bottom: 0;
+}
+.hero-face {
+  width: 90px; height: 90px; border-radius: 50%;
+  background: rgba(255,255,255,.18); border: 3px solid rgba(255,255,255,.35);
+  margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; font-size: 42px;
+}
+
+/* ── WAVE ── */
+.wave-down { display: block; height: 36px; background: var(--cream); clip-path: ellipse(55% 100% at 50% 100%); margin-top: -1px; }
+.wave-up { display: block; height: 36px; clip-path: ellipse(55% 0% at 50% 0%); margin-bottom: -1px; }
+.wave-up.cream { background: var(--cream); }
+.wave-up.white { background: #fff; }
+.wave-up.softer { background: var(--blue-softer); }
+
+/* ── PAIN CHECKLIST ── */
+.pain-list { list-style: none; background: var(--white); border-radius: 16px; padding: 20px 16px; margin: 18px 0; box-shadow: 0 2px 16px rgba(45,114,210,.08); }
+.pain-list li {
+  font-size: 14px; padding: 9px 0 9px 32px; position: relative;
+  border-bottom: 1px dashed rgba(45,114,210,.15); color: var(--text-dark);
+}
+.pain-list li:last-child { border-bottom: none; }
+.pain-list li::before { content: '✔'; position: absolute; left: 0; color: var(--blue-mid); font-weight: 900; font-size: 15px; }
+
+/* ── EMPATHY BOX ── */
+.emp {
+  background: var(--blue-softer); border-left: 4px solid var(--blue-light);
+  border-radius: 0 14px 14px 0; padding: 18px 16px; margin: 18px 0;
+}
+
+/* ── QUOTE / SPEECH ── */
+.speech {
+  background: var(--white); border-radius: 16px; padding: 18px 16px; margin: 16px 0;
+  box-shadow: 0 2px 14px rgba(0,0,0,.06); position: relative;
+}
+.speech::before {
+  content: '"'; position: absolute; top: 4px; left: 12px;
+  font-size: 50px; color: var(--blue-pale); font-family: Georgia, serif; line-height: 1;
+}
+.speech p { padding-top: 10px; font-size: 14px; }
+
+/* ── DARK BLUE SECTION ── */
+.dark-sec {
+  background: var(--blue-bg);
+  padding: 36px 18px; position: relative; overflow: hidden;
+}
+.dark-sec h2 { color: #fff; }
+.dark-sec p { color: rgba(255,255,255,.85); }
+.dark-sec .lbl { background: rgba(255,255,255,.18); color: rgba(255,255,255,.9); }
+.dark-sec h3 { color: #fff; }
+
+/* ── FEATURE CARD (内容①②③) ── */
+.feature-number {
+  background: var(--accent); color: #fff;
+  font-size: 11px; font-weight: 900; padding: 4px 14px 4px 10px;
+  display: inline-flex; align-items: center; gap: 6px;
+  border-radius: 4px; letter-spacing: .06em; margin-bottom: 10px;
+}
+.feature-box {
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22);
+  border-radius: 16px; padding: 20px 16px; margin: 16px 0;
+}
+.feature-box.light { background: var(--white); border: 2px solid var(--blue-pale); box-shadow: 0 3px 14px rgba(45,114,210,.09); }
+.feature-title { font-size: 18px; font-weight: 900; color: var(--accent); line-height: 1.4; margin-bottom: 10px; }
+.feature-title.dark { color: var(--blue-deep); }
+
+/* ── STEP FLOW ── */
+.steps { margin: 20px 0; }
+.step { display: flex; gap: 14px; margin-bottom: 18px; align-items: flex-start; }
+.step-num {
+  width: 36px; height: 36px; background: var(--blue-mid); color: #fff;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 15px; flex-shrink: 0; margin-top: 2px;
+  box-shadow: 0 3px 10px rgba(45,114,210,.35);
+}
+.step-num.accent { background: var(--accent); box-shadow: 0 3px 10px rgba(247,168,0,.35); }
+.step-t { font-weight: 700; color: var(--blue-deep); font-size: 14.5px; margin-bottom: 3px; }
+.step-d { font-size: 13px; color: var(--text-mid); margin: 0; }
+.step-arrow { text-align: center; color: var(--blue-light); font-size: 18px; margin: -6px 0 6px 18px; }
+
+/* ── TESTIMONIAL ── */
+.testi-card {
+  background: var(--white); border-radius: 16px; padding: 20px 16px; margin-bottom: 16px;
+  box-shadow: 0 3px 14px rgba(45,114,210,.08);
+}
+.testi-stars { color: var(--accent); font-size: 14px; letter-spacing: 2px; margin-bottom: 10px; }
+.testi-text { font-size: 13.5px; color: var(--text-mid); line-height: 1.85; margin-bottom: 14px; }
+.testi-author { display: flex; align-items: center; gap: 10px; }
+.testi-ava {
+  width: 40px; height: 40px; background: var(--blue-pale);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+}
+.testi-name { font-size: 12px; font-weight: 700; color: var(--blue-deep); }
+.testi-detail { font-size: 11px; color: var(--text-soft); }
+
+/* ── PRICE ── */
+.price-box {
+  background: var(--white); border-radius: 20px; padding: 28px 20px; margin: 20px 0;
+  box-shadow: 0 4px 24px rgba(45,114,210,.12); border: 2px solid var(--blue-pale);
+}
+.price-plan { font-size: 15px; font-weight: 700; color: var(--blue-deep); margin-bottom: 6px; }
+.price-orig { font-size: 13px; color: var(--text-soft); text-decoration: line-through; margin-bottom: 4px; }
+.price-big { font-size: 32px; font-weight: 900; color: var(--red); line-height: 1.2; }
+.price-big span { font-size: 16px; }
+.price-tag {
+  display: inline-block; background: var(--red); color: #fff;
+  font-size: 11px; font-weight: 700; padding: 3px 12px; border-radius: 4px; margin-bottom: 12px;
+}
+.guarantee {
+  background: var(--accent-soft); border: 2px solid var(--accent);
+  border-radius: 12px; padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start;
+  margin-top: 16px;
+}
+.guarantee-icon { font-size: 26px; flex-shrink: 0; }
+.guarantee-text { font-size: 13px; color: #7a5800; font-weight: 500; margin: 0; line-height: 1.7; }
+
+/* ── CTA BUTTON ── */
+.btn {
+  display: block; width: 100%; padding: 20px 16px; border-radius: 50px;
+  text-align: center; text-decoration: none; font-family: 'Noto Sans JP', sans-serif;
+  font-weight: 900; font-size: 17px; letter-spacing: .04em; line-height: 1.4;
+  box-shadow: 0 6px 24px rgba(0,0,0,.2); margin-bottom: 12px;
+  animation: pulse-btn 2.2s ease-in-out infinite;
+}
+.btn-green { background: #2aa84a; color: #fff; box-shadow: 0 6px 20px rgba(42,168,74,.35); }
+.btn-accent { background: var(--accent); color: #fff; box-shadow: 0 6px 20px rgba(247,168,0,.4); }
+.btn-blue { background: var(--blue-mid); color: #fff; box-shadow: 0 6px 20px rgba(45,114,210,.35); }
+@keyframes pulse-btn {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+.btn-sub { font-size: 12px; font-weight: 500; opacity: .9; display: block; margin-top: 3px; }
+
+/* ── FAQ ── */
+.faq-item { border-bottom: 1px solid var(--blue-pale); padding: 16px 0; }
+.faq-q { font-weight: 700; color: var(--blue-deep); font-size: 14px; display: flex; gap: 10px; align-items: flex-start; margin-bottom: 8px; }
+.faq-qi {
+  background: var(--blue-mid); color: #fff; width: 22px; height: 22px;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 900; flex-shrink: 0; margin-top: 1px;
+}
+.faq-qi.a { background: var(--accent); }
+.faq-a { font-size: 13.5px; color: var(--text-mid); padding-left: 32px; margin: 0; line-height: 1.8; }
+
+/* ── SPECIAL BADGE ── */
+.badge-row { display: flex; gap: 10px; margin: 18px 0; }
+.badge {
+  flex: 1; background: var(--blue-softer); border-radius: 14px; padding: 14px 8px;
+  text-align: center; border: 1px solid var(--blue-pale);
+}
+.badge-n { font-size: 22px; font-weight: 900; color: var(--blue-deep); line-height: 1.2; }
+.badge-n span { font-size: 13px; }
+.badge-l { font-size: 10px; color: var(--text-soft); margin-top: 2px; }
+
+/* ── PROFILE ── */
+.profile-card {
+  background: var(--white); border-radius: 20px; padding: 24px 18px;
+  box-shadow: 0 4px 20px rgba(45,114,210,.1);
+}
+.profile-top { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; }
+.profile-ava {
+  width: 72px; height: 72px; background: var(--blue-pale); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font-size: 34px;
+  flex-shrink: 0; border: 3px solid var(--blue-light);
+}
+.profile-name { font-size: 18px; font-weight: 700; color: var(--blue-deep); }
+.profile-role { font-size: 12px; color: var(--text-soft); margin-top: 2px; }
+.ptag {
+  display: inline-block; background: var(--blue-pale); color: var(--blue-mid);
+  font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 20px; margin: 2px 2px 0 0;
+}
+
+/* ── DIVIDER ── */
+.sep { text-align: center; font-size: 20px; opacity: .25; padding: 6px 0; letter-spacing: 8px; }
+.sec-green { background: #1a5c2e; padding: 36px 18px; }
+.sec-green h2 { color: #fff; }
+.sec-green p { color: rgba(255,255,255,.85); }
+.sec-green .lbl { background: rgba(255,255,255,.18); color: rgba(255,255,255,.9); }
+
+/* ── LIMIT BANNER ── */
+.limit-banner {
+  background: var(--red); color: #fff; text-align: center;
+  padding: 14px 18px; font-weight: 700; font-size: 13px; line-height: 1.7;
+}
+.limit-banner strong { font-size: 17px; display: block; }
+
+/* ── STICKY ── */
+.sticky {
+  position: fixed; bottom: 0; left: 0; right: 0; background: var(--blue-dark);
+  padding: 10px 16px; display: flex; gap: 10px; align-items: center;
+  justify-content: center; z-index: 100; box-shadow: 0 -3px 20px rgba(0,0,0,.25);
+}
+.sticky-txt { font-size: 11.5px; color: rgba(255,255,255,.8); flex-shrink: 0; }
+.sticky-btn {
+  background: var(--accent); color: #fff; font-weight: 700; font-size: 13px;
+  padding: 10px 20px; border-radius: 50px; text-decoration: none;
+  white-space: nowrap; flex-shrink: 0;
+}
+
+/* ── HIGHLIGHT BOX ── */
+.hbox {
+  border-radius: 14px; padding: 18px 16px; margin: 16px 0; font-size: 14px; line-height: 1.8;
+}
+.hbox.blue { background: var(--blue-softer); border: 1.5px solid var(--blue-pale); }
+.hbox.yellow { background: var(--accent-soft); border: 1.5px solid #f7d070; }
+.hbox.red { background: #fff2f2; border: 1.5px solid #f7b0b0; }
+
+/* photo placeholder */
+.photo-ph {
+  width: 100%; aspect-ratio: 16/9; background: var(--blue-pale);
+  border-radius: 14px; display: flex; align-items: center; justify-content: center;
+  font-size: 40px; color: var(--blue-light); margin: 14px 0;
+}
+.photo-ph.sq { aspect-ratio: 4/3; }
+.photo-ph.tall { aspect-ratio: 9/16; max-height: 260px; }
+.photo-round {
+  width: 100px; height: 100px; background: var(--blue-pale); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font-size: 44px;
+  margin: 0 auto 12px; border: 3px solid var(--blue-light);
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     HERO
+═══════════════════════════════════════ -->
+<div class="hero">
+  <div class="hero-face">⚽</div>
+  <div class="hero-eyebrow">30代・40代のお母さんへ</div>
+  <h1>
+    いまのこの状態、<br>
+    <em>無数の相談と現実を見届け</em><br>
+    正直に言います
+  </h1>
+  <p class="hero-sub" style="color:rgba(255,255,255,.9);font-size:14px;font-weight:700;">
+    そもそも<br>
+    クラブチームや深堂などの<br>
+    <em style="font-style:normal;color:#ffd870;">チーム指導だけでは<br>成長はできない</em>
+  </p>
+</div>
+<div class="wave-down"></div>
+
+<!-- ═══════════════════════════════════════
+     PAIN SECTION
+═══════════════════════════════════════ -->
+<section style="background:var(--cream);">
+  <div class="lbl">こんなお悩み、ありませんか？</div>
+  <h2>お子さんのサッカー、<br>こんなこと感じていませんか？</h2>
+
+  <ul class="pain-list">
+    <li>チームの練習に行っているのに、なかなか上手くならない</li>
+    <li>試合に出ても、ボーっとしていることが多い</li>
+    <li>「サッカーが楽しくない」と言い始めた</li>
+    <li>他の子と比べて自信をなくしているようだ</li>
+    <li>コーチに叱られてから、消極的になってしまった</li>
+    <li>何をどうサポートしてあげればいいかわからない</li>
+  </ul>
+
+  <div class="photo-ph sq">🧒⚽</div>
+
+  <div class="emp">
+    <p>チームに所属して、練習もちゃんとしている。<br>
+    なのに、<span class="hl">なぜ上手くならないんだろう…</span></p>
+    <p style="margin-top:8px;">その疑問、実はとても大事なことに気づいているサインです。</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     REASON - WHY TEAMS AREN'T ENOUGH
+═══════════════════════════════════════ -->
+<div class="dark-sec">
+  <div class="wave-up softer" style="background:var(--cream);"></div>
+  <div class="lbl">なぜ上手くならないのか</div>
+  <h2>そもそも<br>クラブチームや深堂などの<br>チーム指導だけでは<br>成長はできない</h2>
+
+  <p>これは厳しい言葉かもしれませんが、10年以上指導してきた中で確信していることです。</p>
+
+  <div class="feature-box" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);">
+    <p style="color:#fff;font-weight:700;margin-bottom:10px;">チーム練習の現実</p>
+    <ul style="list-style:none;padding:0;">
+      <li style="padding:7px 0 7px 24px;position:relative;color:rgba(255,255,255,.85);font-size:13.5px;border-bottom:1px dashed rgba(255,255,255,.15);">
+        <span style="position:absolute;left:0;color:#f7a800;">✖</span>1人ひとりに合わせた指導ができない
+      </li>
+      <li style="padding:7px 0 7px 24px;position:relative;color:rgba(255,255,255,.85);font-size:13.5px;border-bottom:1px dashed rgba(255,255,255,.15);">
+        <span style="position:absolute;left:0;color:#f7a800;">✖</span>「なぜ上手くいかないか」を分析してもらえない
+      </li>
+      <li style="padding:7px 0 7px 24px;position:relative;color:rgba(255,255,255,.85);font-size:13.5px;border-bottom:1px dashed rgba(255,255,255,.15);">
+        <span style="position:absolute;left:0;color:#f7a800;">✖</span>家での練習方法を教えてもらえない
+      </li>
+      <li style="padding:7px 0 7px 24px;position:relative;color:rgba(255,255,255,.85);font-size:13.5px;">
+        <span style="position:absolute;left:0;color:#f7a800;">✖</span>お母さんへのフィードバックがない
+      </li>
+    </ul>
+  </div>
+
+  <p>つまり、チーム練習だけでは<span style="color:#ffd870;font-weight:700;">「なぜできないのか」が分からないまま</span>時間だけが過ぎていくのです。</p>
+</div>
+
+<!-- ═══════════════════════════════════════
+     STORY - SAVED BY TEAMMATES
+═══════════════════════════════════════ -->
+<section style="background:var(--cream);">
+  <div class="lbl">じゅんきの経験</div>
+  <h2>仲間に救われた</h2>
+
+  <div class="photo-ph" style="aspect-ratio:3/2;">🌅</div>
+
+  <div class="emp">
+    <p>実は私自身も、サッカーが全然上手くいかない時期がありました。</p>
+    <p>チームの練習をこなすだけで「なぜできないのか」を誰も教えてくれない。そんな日々が続いていました。</p>
+    <p>でも転機は、<span class="hl">仲間と個別に練習した時</span>でした。「ここをこうすればいいんだ」と具体的に気づいた瞬間、ぐんぐん伸びていきました。</p>
+    <p style="margin-top:10px;">その経験が、今の指導方法の原点です。</p>
+  </div>
+
+  <div class="speech">
+    <p>「1人ひとりの課題を見つけて、具体的に伝える。<br>それだけで、子どもは変わる。」</p>
+    <p style="font-size:12px;color:var(--text-soft);margin-top:8px;">— じゅんきコーチ</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     TRANSITION - DAKARA KOSO
+═══════════════════════════════════════ -->
+<div class="dark-sec" style="text-align:center;">
+  <div class="lbl lbl-white">だからこそ！</div>
+  <h2 style="margin-bottom:20px;">じゅんきが作った<br>「個に特化した」<br>オンラインサッカースクール</h2>
+  <div class="photo-ph" style="aspect-ratio:4/3;">🧑‍🏫📱</div>
+  <p style="margin-top:16px;">チーム練習では補えない、<span style="color:#ffd870;font-weight:700;">1人ひとりの課題解決</span>に特化した<br>まったく新しいスクールです。</p>
+</div>
+
+<!-- ═══════════════════════════════════════
+     FEATURES - TOKUCHOU
+═══════════════════════════════════════ -->
+<section style="background:var(--off-white);">
+  <div class="lbl center" style="display:block;text-align:center;">このスクールが選ばれる3つの特徴</div>
+  <h2 class="center">他のスクールとは<br>ここが違います</h2>
+
+  <!-- 特徴1 -->
+  <div class="feature-box light" style="margin-top:24px;">
+    <div class="feature-number">✦ 特徴 1</div>
+    <h3 class="feature-title dark">チームで誰とも比べない<br>1人1人のレベル分析</h3>
+    <p>チームの中での順位付けや比較は一切しません。<strong>今のお子さん自身を基準に</strong>、何が得意で何が課題かを徹底的に分析します。</p>
+    <div class="photo-ph sq" style="margin-top:14px;">📊👶</div>
+    <div class="hbox blue" style="margin-top:14px;">
+      <p class="bold" style="color:var(--blue-deep);margin-bottom:6px;">分析でわかること</p>
+      <ul style="list-style:none;padding:0;">
+        <li style="padding:5px 0 5px 22px;position:relative;font-size:13.5px;">
+          <span style="position:absolute;left:0;color:var(--blue-mid);">✔</span>技術面の現在のレベル
+        </li>
+        <li style="padding:5px 0 5px 22px;position:relative;font-size:13.5px;border-top:1px dashed var(--blue-pale);">
+          <span style="position:absolute;left:0;color:var(--blue-mid);">✔</span>上手くいかない本当の理由
+        </li>
+        <li style="padding:5px 0 5px 22px;position:relative;font-size:13.5px;border-top:1px dashed var(--blue-pale);">
+          <span style="position:absolute;left:0;color:var(--blue-mid);">✔</span>次に取り組むべき優先課題
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 特徴2 -->
+  <div class="feature-box light">
+    <div class="feature-number">✦ 特徴 2</div>
+    <h3 class="feature-title dark">上手くいかない理由を<br>見つけて伝えるアドバイス</h3>
+    <p>「なぜできないか」を<span class="hl">具体的に言語化してお伝えします。</span>お子さんが「そういうことか！」と腑に落ちる瞬間が必ずあります。</p>
+    <div class="photo-ph sq">💬🧒</div>
+  </div>
+
+  <!-- 特徴3 -->
+  <div class="feature-box light">
+    <div class="feature-number">✦ 特徴 3</div>
+    <h3 class="feature-title dark">お子さんを見守る家族も<br>サポートできる仕組み</h3>
+    <p>お母さんが家でどう声をかければいいか、どう関わればいいか。<span class="hl">親御さんへのフィードバック</span>も毎回行います。</p>
+    <div class="photo-ph sq">👨‍👩‍👦⚽</div>
+    <div class="hbox yellow" style="margin-top:14px;">
+      <p style="margin:0;font-size:13.5px;color:#7a5800;"><span class="bold">「うちの子が変わったのは</span>、じゅんきさんが私（お母さん）にも丁寧に教えてくれたからだと思います」</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     NAIYOU ① - LEVEL BUNNSEKI
+═══════════════════════════════════════ -->
+<div class="dark-sec">
+  <div class="lbl lbl-white">内容①</div>
+  <h2>レベル分析<br><span style="font-size:16px;color:rgba(255,255,255,.8);">今の実力を正確に把握して<br>「どこから始めるか」を決める</span></h2>
+
+  <div class="photo-ph sq">📊</div>
+
+  <p>まずはお子さんの動画を見せていただき、現在のレベルと課題を詳しく分析します。</p>
+
+  <div class="feature-box">
+    <p style="font-size:14px;font-weight:700;color:#fff;margin-bottom:10px;">🔍 分析でお伝えすること</p>
+    <ul style="list-style:none;padding:0;">
+      <li style="padding:7px 0 7px 22px;position:relative;color:rgba(255,255,255,.85);font-size:13.5px;border-bottom:1px dashed rgba(255,255,255,.15);">
+        <span style="position:absolute;left:0;color:#ffd870;">▶</span>現在のレベルのスコアと位置づけ
+      </li>
+      <li style="padding:7px 0 7px 22px;position:relative;color:rgba(255,255,255,.85);font-size:13.5px;border-bottom:1px dashed rgba(255,255,255,.15);">
+        <span style="position:absolute;left:0;color:#ffd870;">▶</span>上手くいかない原因の特定
+      </li>
+      <li style="padding:7px 0 7px 22px;position:relative;color:rgba(255,255,255,.85);font-size:13.5px;">
+        <span style="position:absolute;left:0;color:#ffd870;">▶</span>学習課題をまとめてお伝え
+      </li>
+    </ul>
+  </div>
+
+  <div class="speech" style="background:rgba(255,255,255,.95);">
+    <p style="color:var(--text-mid);">「分析を受けてから、うちの子がどこを練習すればいいか、親の私にも初めてわかりました」</p>
+    <p style="font-size:12px;color:var(--text-soft);margin-top:6px;">— 40代 お母さん（小学4年生）</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     NAIYOU ② - PRACTICE VIDEO
+═══════════════════════════════════════ -->
+<section style="background:var(--cream);">
+  <div class="lbl">内容②</div>
+  <h2>個別練習メニュー動画<br><span style="font-size:15px;font-weight:400;color:var(--text-mid);">課題に合わせた練習を<br>動画で分かりやすく</span></h2>
+
+  <p>レベル分析の結果をもとに、<span class="hl">お子さんだけの練習メニュー動画</span>を提供します。スマホで見ながら、いつでも・どこでも練習できます。</p>
+
+  <div class="photo-ph" style="aspect-ratio:9/16;max-height:280px;">📱⚽</div>
+
+  <div class="hbox blue">
+    <p class="bold" style="color:var(--blue-deep);margin-bottom:8px;">こんな動画があります</p>
+    <ul style="list-style:none;padding:0;">
+      <li style="padding:5px 0 5px 22px;position:relative;font-size:13.5px;">
+        <span style="position:absolute;left:0;color:var(--blue-mid);">⚽</span>トラップ練習
+      </li>
+      <li style="padding:5px 0 5px 22px;position:relative;font-size:13.5px;border-top:1px dashed var(--blue-pale);">
+        <span style="position:absolute;left:0;color:var(--blue-mid);">⚽</span>ドリブル基礎
+      </li>
+      <li style="padding:5px 0 5px 22px;position:relative;font-size:13.5px;border-top:1px dashed var(--blue-pale);">
+        <span style="position:absolute;left:0;color:var(--blue-mid);">⚽</span>ボールタッチ・感覚づくり
+      </li>
+      <li style="padding:5px 0 5px 22px;position:relative;font-size:13.5px;border-top:1px dashed var(--blue-pale);">
+        <span style="position:absolute;left:0;color:var(--blue-mid);">⚽</span>パス・シュートの基礎フォーム
+      </li>
+    </ul>
+  </div>
+
+  <div class="emp">
+    <p>「動画を見ながら練習すると、うちの子がすごく楽しそうで。コツが分かるのが嬉しいみたいです」</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     NAIYOU ③ - ONLINE LESSON
+═══════════════════════════════════════ -->
+<div class="sec-green">
+  <div class="wave-up white" style="background:var(--cream);"></div>
+  <div class="lbl lbl-white">内容③</div>
+  <h2>個別オンラインレッスン<br><span style="font-size:15px;font-weight:400;color:rgba(255,255,255,.8);">じゅんきが直接指導する<br>月2回のマンツーマン</span></h2>
+
+  <div class="photo-ph" style="aspect-ratio:9/16;max-height:280px;background:rgba(255,255,255,.15);">📱🧑‍🏫</div>
+
+  <p>オンラインだからこそ、全国どこからでも参加OK。<span style="color:#a8ffbe;font-weight:700;">じゅんきが直接お子さんを見て</span>、リアルタイムでアドバイスします。</p>
+
+  <div class="feature-box" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2);margin-top:20px;">
+    <p style="font-weight:700;color:#fff;margin-bottom:10px;">レッスンの内容</p>
+    <ul style="list-style:none;padding:0;">
+      <li style="padding:7px 0 7px 22px;position:relative;color:rgba(255,255,255,.85);font-size:13.5px;border-bottom:1px dashed rgba(255,255,255,.15);">
+        <span style="position:absolute;left:0;color:#a8ffbe;">✔</span>動きを見てもらいながらリアルタイムで修正
+      </li>
+      <li style="padding:7px 0 7px 22px;position:relative;color:rgba(255,255,255,.85);font-size:13.5px;border-bottom:1px dashed rgba(255,255,255,.15);">
+        <span style="position:absolute;left:0;color:#a8ffbe;">✔</span>その日の課題に合わせたメニューを提案
+      </li>
+      <li style="padding:7px 0 7px 22px;position:relative;color:rgba(255,255,255,.85);font-size:13.5px;border-bottom:1px dashed rgba(255,255,255,.15);">
+        <span style="position:absolute;left:0;color:#a8ffbe;">✔</span>お母さんへの声かけ方法も伝える
+      </li>
+      <li style="padding:7px 0 7px 22px;position:relative;color:rgba(255,255,255,.85);font-size:13.5px;">
+        <span style="position:absolute;left:0;color:#a8ffbe;">✔</span>次回までの宿題と目標を設定
+      </li>
+    </ul>
+  </div>
+
+  <div class="speech" style="background:rgba(255,255,255,.95);margin-top:20px;">
+    <p style="color:var(--text-mid);">「全国どこでも受けられるのが最高です。うちは田舎なので、こういうサービスを待っていました！」</p>
+    <p style="font-size:12px;color:var(--text-soft);margin-top:6px;">— 38歳 お母さん（小学3年生）</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     COACH PROFILE
+═══════════════════════════════════════ -->
+<section style="background:var(--off-white);">
+  <div class="lbl">コーチ紹介</div>
+  <h2>じゅんきについて</h2>
+  <div class="profile-card">
+    <div class="profile-top">
+      <div class="profile-ava">🧑‍🏫</div>
+      <div>
+        <div class="profile-name">じゅんきコーチ</div>
+        <div class="profile-role">サッカーコーチ / 子どもの成長サポーター</div>
+        <div style="margin-top:6px;">
+          <span class="ptag">コーチ歴10年以上</span>
+          <span class="ptag">指導300人以上</span>
+        </div>
+      </div>
+    </div>
+    <p>子どもがサッカーを通じて<span class="hl">「自信を持てる人間になる」</span>をテーマに活動。技術だけでなく、子どもの心のケアとお母さんへのサポートを大切にした独自のコーチング方法で、多くのご家族に感謝をいただいています。</p>
+    <p>「子どもが本当に楽しそうにサッカーをしている姿を見たい」そのお母さんの願いを叶えることが私の使命です。</p>
+    <div class="hbox blue" style="margin-top:16px;">
+      <p style="margin:0;font-size:13.5px;"><span class="bold" style="color:var(--blue-deep);">「子どもが上手くなれば、私も役目を果たせます。<br>ぜひ、一緒に頑張りましょう。」</span></p>
+      <p style="font-size:12px;color:var(--text-soft);margin-top:6px;margin-bottom:0;">— じゅんき</p>
+    </div>
+  </div>
+
+  <div class="badge-row" style="margin-top:20px;">
+    <div class="badge"><div class="badge-n">300<span>人+</span></div><div class="badge-l">指導実績</div></div>
+    <div class="badge"><div class="badge-n">10<span>年+</span></div><div class="badge-l">コーチ歴</div></div>
+    <div class="badge"><div class="badge-n">98<span>%</span></div><div class="badge-l">継続率</div></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     TESTIMONIALS
+═══════════════════════════════════════ -->
+<section style="background:var(--cream);">
+  <div class="lbl">お母さんの声</div>
+  <h2 class="center">変わった！と感じた<br>お母さんたちのリアルな声</h2>
+
+  <div class="testi-card">
+    <div class="testi-stars">★★★★★</div>
+    <p class="testi-text">最初はオンラインなんて効果あるの？と半信半疑でした。でも息子が「今日これできた！」と毎回教えてくれるようになって。レッスン後の顔が全然違うんです。本当に嬉しいです。</p>
+    <div class="testi-author">
+      <div class="testi-ava">👩</div>
+      <div>
+        <div class="testi-name">Yさん（38歳）</div>
+        <div class="testi-detail">小学3年生のお母さん</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="testi-card">
+    <div class="testi-stars">★★★★★</div>
+    <p class="testi-text">分析してもらって初めて「うちの子の課題はここだったんだ」と気づきました。チームのコーチには聞けないことを丁寧に教えてもらえて、親の私も安心できています。</p>
+    <div class="testi-author">
+      <div class="testi-ava">👩</div>
+      <div>
+        <div class="testi-name">Kさん（42歳）</div>
+        <div class="testi-detail">小学5年生のお母さん</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="testi-card">
+    <div class="testi-stars">★★★★★</div>
+    <p class="testi-text">試合でボールから逃げていた娘が、積極的に声を出してパスをもらいに行くようになりました。半年でこんなに変わるとは思っていなかったです。継続して本当に良かった！</p>
+    <div class="testi-author">
+      <div class="testi-ava">👩</div>
+      <div>
+        <div class="testi-name">Mさん（36歳）</div>
+        <div class="testi-detail">小学4年生のお母さん</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     KAKAKU / PRICE
+═══════════════════════════════════════ -->
+<div class="dark-sec">
+  <div class="wave-up softer" style="background:var(--cream);"></div>
+
+  <div class="limit-banner" style="border-radius:14px;margin-bottom:20px;">
+    <strong>⚠ 先着15名様限定</strong>
+    現在の限定プランで参加できます！
+  </div>
+
+  <div class="lbl lbl-white">料金</div>
+  <h2>お子さんの成長に<br>投資してみませんか？</h2>
+  <p>通いのスクールと比べてもリーズナブル。<br>全国どこからでも参加できます。</p>
+
+  <!-- 2ヶ月プラン -->
+  <div class="price-box">
+    <div class="price-tag">2ヶ月プラン</div>
+    <div class="price-plan">先着15名様 限定価格</div>
+    <div class="price-orig">1ヶ月14,900円 × 2ヶ月</div>
+    <div class="price-big">29,800<span>円</span></div>
+    <p style="font-size:13px;color:var(--text-mid);margin-top:8px;">▶ レベル分析 ▶ 個別動画 ▶ オンラインレッスン月2回<br>▶ お母さんへのフィードバック</p>
+    <a href="#" class="btn btn-green" style="margin-top:16px;">
+      ⚽ 2ヶ月プランに参加する！
+      <span class="btn-sub">（先着15名様・残り枠わずか）</span>
+    </a>
+  </div>
+
+  <!-- 6ヶ月プラン -->
+  <div class="price-box" style="border-color:var(--accent);background:var(--accent-soft);">
+    <div class="price-tag" style="background:var(--blue-mid);">🌟 おすすめ 6ヶ月プラン</div>
+    <div class="price-plan">先着15名様 限定価格</div>
+    <div class="price-orig">1ヶ月14,900円 × 6ヶ月相当</div>
+    <div class="price-big" style="color:var(--blue-dark);">79,800<span>円</span></div>
+    <p style="font-size:13px;color:var(--text-mid);margin-top:8px;">2ヶ月プランと同じ内容 ＋ 継続サポート強化<br>変化を実感できるまで一緒に走り続けます</p>
+    <a href="#" class="btn btn-accent" style="margin-top:16px;">
+      🌟 6ヶ月プランに参加する！
+      <span class="btn-sub">（先着15名様・最もお得なプラン）</span>
+    </a>
+  </div>
+
+  <!-- 保証 -->
+  <div class="guarantee">
+    <div class="guarantee-icon">🛡️</div>
+    <div class="guarantee-text">
+      <strong>30日間 返金保証付き</strong><br>
+      もし満足いただけなければ、理由を問わず全額返金いたします。安心してご参加ください。
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     FAQ
+═══════════════════════════════════════ -->
+<section style="background:var(--white);">
+  <div class="lbl">よくある質問</div>
+  <h2>お母さんから<br>よくいただくご質問 🙋</h2>
+
+  <div class="faq-item">
+    <div class="faq-q"><div class="faq-qi">Q</div><span>オンラインで本当に上手くなりますか？</span></div>
+    <p class="faq-a">なります！実際に多くのお子さんが試合でのプレーが変わったと報告をいただいています。むしろ個別に見てもらえるオンラインの方が、チーム練習より成長が早いケースも多いです。</p>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q"><div class="faq-qi">Q</div><span>全くの初心者でも大丈夫ですか？</span></div>
+    <p class="faq-a">もちろんです！まったく経験がないお子さんも大歓迎です。レベル分析からスタートするので、その子に合ったところから始められます。</p>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q"><div class="faq-qi">Q</div><span>女の子でも参加できますか？</span></div>
+    <p class="faq-a">はい、女の子も多く参加しています。女の子ならではの成長ペースを大切にした指導をしています。</p>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q"><div class="faq-qi">Q</div><span>何歳から参加できますか？</span></div>
+    <p class="faq-a">小学生のお子さんを中心に受け付けています。詳しくはLINEでご相談ください。</p>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q"><div class="faq-qi">Q</div><span>お試しだけで終わりにできますか？</span></div>
+    <p class="faq-a">はい、無理な勧誘は一切しません。30日間の返金保証もあるので、安心してお試しください。</p>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q"><div class="faq-qi">Q</div><span>サポートはありますか？</span></div>
+    <p class="faq-a">LINEで随時サポートしています。レッスン以外でも気になることがあればいつでもご相談いただけます。</p>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q"><div class="faq-qi">Q</div><span>途中でやめることはできますか？</span></div>
+    <p class="faq-a">はい、いつでも退会できます。長期の縛りや違約金などは一切ありません。</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     CLOSING LETTER
+═══════════════════════════════════════ -->
+<section style="background:var(--blue-softer);">
+  <div class="lbl">最後に</div>
+  <h2>なぜ私は一緒に<br>お子さんの成長を<br>見届けたいのか</h2>
+
+  <div class="photo-ph" style="aspect-ratio:3/2;">🌅👨‍👩‍👦</div>
+
+  <p>お母さん、正直に言わせてください。</p>
+  <p>子どもがサッカーを<span class="hl">本当に楽しんでいない</span>様子を見るのは、親として本当につらいことです。</p>
+  <p>私自身がそういう子どもでした。だからこそ、同じような子どもたちの力になりたくてコーチになりました。</p>
+
+  <div class="speech">
+    <p>「子どもが楽しくサッカーをしている姿を見たい」</p>
+    <p>その気持ち、私は本気で一緒に実現したいと思っています。</p>
+    <p style="font-size:12px;color:var(--text-soft);margin-top:8px;">— じゅんきコーチ</p>
+  </div>
+
+  <p style="margin-top:16px;">まずは一歩だけ踏み出してみてください。<br>その一歩が、お子さんの未来を変えるかもしれません。</p>
+</section>
+
+<!-- ═══════════════════════════════════════
+     FINAL CTA
+═══════════════════════════════════════ -->
+<div class="dark-sec" style="text-align:center;">
+  <div class="limit-banner" style="border-radius:14px;margin-bottom:24px;">
+    <strong>⚠ 先着15名様限定</strong>
+    ①2か月限定 29,800円<br>
+    ②6か月限定 79,800円<br>
+    <span style="font-size:12px;opacity:.9;">30日間返金保証付き</span>
+  </div>
+
+  <div class="lbl lbl-white">今すぐ参加する</div>
+  <h2>子どもに変化が起こる<br>サッカースクール</h2>
+  <p>今が変わるチャンスです。<br>一緒にお子さんの笑顔を取り戻しましょう。</p>
+
+  <a href="#" class="btn btn-green" style="max-width:340px;margin:0 auto 14px;">
+    ⚽ 2ヶ月プランに参加する！
+    <span class="btn-sub">先着15名様 / 29,800円 / 30日返金保証</span>
+  </a>
+
+  <a href="#" class="btn btn-accent" style="max-width:340px;margin:0 auto 24px;">
+    🌟 6ヶ月プランに参加する！
+    <span class="btn-sub">先着15名様 / 79,800円 / 30日返金保証</span>
+  </a>
+
+  <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:16px 14px;max-width:340px;margin:0 auto;display:flex;gap:12px;align-items:flex-start;">
+    <div style="font-size:24px;flex-shrink:0;">🛡️</div>
+    <div style="font-size:12.5px;color:rgba(255,255,255,.9);text-align:left;line-height:1.7;">
+      <strong>30日間 完全返金保証</strong><br>
+      万が一ご満足いただけない場合は、理由を問わず全額返金いたします。
+    </div>
+  </div>
+
+  <p style="font-size:12px;color:rgba(255,255,255,.6);margin-top:16px;">無理な勧誘は一切しません。ご安心ください。</p>
+
+  <div style="margin-top:24px;">
+    <div class="photo-round" style="border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.15);">🧑‍🏫</div>
+    <p style="color:rgba(255,255,255,.85);font-size:13px;">じゅんきサッカー道場<br><strong style="color:#fff;">じゅんきコーチ</strong></p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer style="background:#0e2a5a;color:rgba(255,255,255,.5);text-align:center;padding:24px 18px;font-size:11px;line-height:2;">
+  <p>じゅんきサッカー道場</p>
+  <p>© 2024 じゅんきサッカー道場 All rights reserved.</p>
+  <p><a href="#" style="color:rgba(255,255,255,.6);text-decoration:none;">プライバシーポリシー</a>｜<a href="#" style="color:rgba(255,255,255,.6);text-decoration:none;">特定商取引法に基づく表記</a></p>
+</footer>
+
+<!-- STICKY CTA -->
+<div class="sticky">
+  <span class="sticky-txt">⚽ 先着15名様限定</span>
+  <a href="#" class="sticky-btn">今すぐ参加する</a>
+</div>
+
+</body>
+</html>
