@@ -60,11 +60,11 @@ section { padding: 36px 18px; }
 
 /* ── HEADINGS ── */
 h2 {
-  font-family: 'Noto Serif JP', serif;
-  font-size: 20px; font-weight: 700;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 20px; font-weight: 900;
   color: var(--blue-deep); line-height: 1.6; margin-bottom: 14px;
 }
-h3 { font-size: 16px; font-weight: 700; color: var(--blue-deep); margin-bottom: 8px; line-height: 1.5; }
+h3 { font-family: 'Noto Sans JP', sans-serif; font-size: 16px; font-weight: 900; color: var(--blue-deep); margin-bottom: 8px; line-height: 1.5; }
 p { color: var(--text-mid); margin-bottom: 12px; }
 p:last-child { margin-bottom: 0; }
 
@@ -84,8 +84,8 @@ p:last-child { margin-bottom: 0; }
   padding: 3px 14px; display: inline-block; margin-bottom: 16px; letter-spacing: .1em;
 }
 .hero h1 {
-  font-family: 'Noto Serif JP', serif;
-  font-size: 21px; font-weight: 700; color: #fff;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 21px; font-weight: 900; color: #fff;
   line-height: 1.65; margin-bottom: 18px;
   text-shadow: 0 1px 8px rgba(0,0,0,.2);
 }
@@ -274,7 +274,69 @@ p:last-child { margin-bottom: 0; }
 .sec-green p { color: rgba(255,255,255,.85); }
 .sec-green .lbl { background: rgba(255,255,255,.18); color: rgba(255,255,255,.9); }
 
-/* ── LIMIT BANNER ── */
+/* ── 商品内容セクション（統一） ── */
+.naiyou-wrap {
+  background: var(--blue-softer);
+}
+.naiyou-header {
+  background: var(--blue-deep);
+  padding: 18px 18px 16px;
+  text-align: center;
+}
+.naiyou-header-title {
+  color: #fff; font-size: 13px; font-weight: 900; letter-spacing: .12em;
+}
+.naiyou-sec {
+  background: var(--white);
+  margin: 0 14px 14px; border-radius: 16px;
+  padding: 24px 16px;
+  box-shadow: 0 2px 14px rgba(45,114,210,.08);
+  border: 1.5px solid var(--blue-pale);
+}
+.naiyou-sec:first-of-type { margin-top: 14px; }
+.naiyou-num {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--blue-deep); color: #fff;
+  font-size: 12px; font-weight: 900; padding: 5px 16px;
+  border-radius: 6px; letter-spacing: .08em; margin-bottom: 12px;
+}
+.naiyou-num span { font-size: 16px; }
+.naiyou-sec h3 { font-size: 18px; color: var(--blue-deep); margin-bottom: 10px; }
+
+/* ── FAQ アコーディオン ── */
+.faq-item {
+  border-bottom: 1px solid var(--blue-pale);
+}
+.faq-toggle {
+  width: 100%; background: none; border: none; padding: 16px 0;
+  text-align: left; cursor: pointer; display: flex; align-items: center;
+  gap: 10px; font-family: 'Noto Sans JP', sans-serif;
+}
+.faq-toggle:focus { outline: none; }
+.faq-qi {
+  background: var(--blue-mid); color: #fff; width: 24px; height: 24px;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 900; flex-shrink: 0;
+}
+.faq-q-text {
+  font-weight: 700; color: var(--blue-deep); font-size: 14px; flex: 1; line-height: 1.5;
+}
+.faq-arrow {
+  width: 22px; height: 22px; background: var(--blue-pale); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; transition: transform .3s ease; font-size: 11px; color: var(--blue-mid);
+}
+.faq-item.open .faq-arrow { transform: rotate(180deg); }
+.faq-body {
+  max-height: 0; overflow: hidden;
+  transition: max-height .35s ease, padding .3s ease;
+  padding: 0 0 0 34px;
+}
+.faq-item.open .faq-body {
+  max-height: 300px;
+  padding: 0 0 16px 34px;
+}
+.faq-a { font-size: 13.5px; color: var(--text-mid); margin: 0; line-height: 1.85; }
 .limit-banner {
   background: var(--red); color: #fff; text-align: center;
   padding: 14px 18px; font-weight: 700; font-size: 13px; line-height: 1.7;
@@ -476,104 +538,103 @@ p:last-child { margin-bottom: 0; }
 </section>
 
 <!-- ═══════════════════════════════════════
-     NAIYOU ① - LEVEL BUNNSEKI
+     NAIYOU ①②③ — 統一デザイン
 ═══════════════════════════════════════ -->
-<div class="dark-sec">
-  <div class="lbl lbl-white">内容①</div>
-  <h2>レベル分析<br><span style="font-size:16px;color:rgba(255,255,255,.8);">今の実力を正確に把握して<br>「どこから始めるか」を決める</span></h2>
-
-  <div class="photo-ph sq">📊</div>
-
-  <p>まずはお子さんの動画を見せていただき、現在のレベルと課題を詳しく分析します。</p>
-
-  <div class="feature-box">
-    <p style="font-size:14px;font-weight:700;color:#fff;margin-bottom:10px;">🔍 分析でお伝えすること</p>
-    <ul style="list-style:none;padding:0;">
-      <li style="padding:7px 0 7px 22px;position:relative;color:rgba(255,255,255,.85);font-size:13.5px;border-bottom:1px dashed rgba(255,255,255,.15);">
-        <span style="position:absolute;left:0;color:#ffd870;">▶</span>現在のレベルのスコアと位置づけ
-      </li>
-      <li style="padding:7px 0 7px 22px;position:relative;color:rgba(255,255,255,.85);font-size:13.5px;border-bottom:1px dashed rgba(255,255,255,.15);">
-        <span style="position:absolute;left:0;color:#ffd870;">▶</span>上手くいかない原因の特定
-      </li>
-      <li style="padding:7px 0 7px 22px;position:relative;color:rgba(255,255,255,.85);font-size:13.5px;">
-        <span style="position:absolute;left:0;color:#ffd870;">▶</span>学習課題をまとめてお伝え
-      </li>
-    </ul>
+<div class="naiyou-wrap">
+  <div class="naiyou-header">
+    <p style="color:rgba(255,255,255,.7);font-size:11px;letter-spacing:.12em;margin-bottom:4px;">スクールで受けられること</p>
+    <div class="naiyou-header-title">⚽ スクールの内容 ①②③</div>
   </div>
 
-  <div class="speech" style="background:rgba(255,255,255,.95);">
-    <p style="color:var(--text-mid);">「分析を受けてから、うちの子がどこを練習すればいいか、親の私にも初めてわかりました」</p>
-    <p style="font-size:12px;color:var(--text-soft);margin-top:6px;">— 40代 お母さん（小学4年生）</p>
-  </div>
-</div>
-
-<!-- ═══════════════════════════════════════
-     NAIYOU ② - PRACTICE VIDEO
-═══════════════════════════════════════ -->
-<section style="background:var(--cream);">
-  <div class="lbl">内容②</div>
-  <h2>個別練習メニュー動画<br><span style="font-size:15px;font-weight:400;color:var(--text-mid);">課題に合わせた練習を<br>動画で分かりやすく</span></h2>
-
-  <p>レベル分析の結果をもとに、<span class="hl">お子さんだけの練習メニュー動画</span>を提供します。スマホで見ながら、いつでも・どこでも練習できます。</p>
-
-  <div class="photo-ph" style="aspect-ratio:9/16;max-height:280px;">📱⚽</div>
-
-  <div class="hbox blue">
-    <p class="bold" style="color:var(--blue-deep);margin-bottom:8px;">こんな動画があります</p>
-    <ul style="list-style:none;padding:0;">
-      <li style="padding:5px 0 5px 22px;position:relative;font-size:13.5px;">
-        <span style="position:absolute;left:0;color:var(--blue-mid);">⚽</span>トラップ練習
-      </li>
-      <li style="padding:5px 0 5px 22px;position:relative;font-size:13.5px;border-top:1px dashed var(--blue-pale);">
-        <span style="position:absolute;left:0;color:var(--blue-mid);">⚽</span>ドリブル基礎
-      </li>
-      <li style="padding:5px 0 5px 22px;position:relative;font-size:13.5px;border-top:1px dashed var(--blue-pale);">
-        <span style="position:absolute;left:0;color:var(--blue-mid);">⚽</span>ボールタッチ・感覚づくり
-      </li>
-      <li style="padding:5px 0 5px 22px;position:relative;font-size:13.5px;border-top:1px dashed var(--blue-pale);">
-        <span style="position:absolute;left:0;color:var(--blue-mid);">⚽</span>パス・シュートの基礎フォーム
-      </li>
-    </ul>
+  <!-- 内容① レベル分析 -->
+  <div class="naiyou-sec">
+    <div class="naiyou-num"><span>①</span> 内容 1</div>
+    <h3>レベル分析</h3>
+    <p style="font-size:13px;color:var(--text-soft);margin-bottom:12px;">今の実力を正確に把握して「どこから始めるか」を決める</p>
+    <div class="photo-ph sq">📊</div>
+    <p style="margin-top:14px;">まずはお子さんの動画を見せていただき、現在のレベルと課題を詳しく分析します。</p>
+    <div class="hbox blue">
+      <p class="bold" style="color:var(--blue-deep);margin-bottom:8px;">🔍 分析でお伝えすること</p>
+      <ul style="list-style:none;padding:0;">
+        <li style="padding:6px 0 6px 22px;position:relative;font-size:13.5px;">
+          <span style="position:absolute;left:0;color:var(--blue-mid);font-weight:700;">▶</span>現在のレベルのスコアと位置づけ
+        </li>
+        <li style="padding:6px 0 6px 22px;position:relative;font-size:13.5px;border-top:1px dashed var(--blue-pale);">
+          <span style="position:absolute;left:0;color:var(--blue-mid);font-weight:700;">▶</span>上手くいかない原因の特定
+        </li>
+        <li style="padding:6px 0 6px 22px;position:relative;font-size:13.5px;border-top:1px dashed var(--blue-pale);">
+          <span style="position:absolute;left:0;color:var(--blue-mid);font-weight:700;">▶</span>学習課題をまとめてお伝え
+        </li>
+      </ul>
+    </div>
+    <div class="speech" style="margin-top:14px;">
+      <p>「分析を受けてから、うちの子がどこを練習すればいいか、親の私にも初めてわかりました」</p>
+      <p style="font-size:12px;color:var(--text-soft);margin-top:6px;">— 40代 お母さん（小学4年生）</p>
+    </div>
   </div>
 
-  <div class="emp">
-    <p>「動画を見ながら練習すると、うちの子がすごく楽しそうで。コツが分かるのが嬉しいみたいです」</p>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════
-     NAIYOU ③ - ONLINE LESSON
-═══════════════════════════════════════ -->
-<div class="sec-green">
-  <div class="wave-up white" style="background:var(--cream);"></div>
-  <div class="lbl lbl-white">内容③</div>
-  <h2>個別オンラインレッスン<br><span style="font-size:15px;font-weight:400;color:rgba(255,255,255,.8);">じゅんきが直接指導する<br>月2回のマンツーマン</span></h2>
-
-  <div class="photo-ph" style="aspect-ratio:9/16;max-height:280px;background:rgba(255,255,255,.15);">📱🧑‍🏫</div>
-
-  <p>オンラインだからこそ、全国どこからでも参加OK。<span style="color:#a8ffbe;font-weight:700;">じゅんきが直接お子さんを見て</span>、リアルタイムでアドバイスします。</p>
-
-  <div class="feature-box" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2);margin-top:20px;">
-    <p style="font-weight:700;color:#fff;margin-bottom:10px;">レッスンの内容</p>
-    <ul style="list-style:none;padding:0;">
-      <li style="padding:7px 0 7px 22px;position:relative;color:rgba(255,255,255,.85);font-size:13.5px;border-bottom:1px dashed rgba(255,255,255,.15);">
-        <span style="position:absolute;left:0;color:#a8ffbe;">✔</span>動きを見てもらいながらリアルタイムで修正
-      </li>
-      <li style="padding:7px 0 7px 22px;position:relative;color:rgba(255,255,255,.85);font-size:13.5px;border-bottom:1px dashed rgba(255,255,255,.15);">
-        <span style="position:absolute;left:0;color:#a8ffbe;">✔</span>その日の課題に合わせたメニューを提案
-      </li>
-      <li style="padding:7px 0 7px 22px;position:relative;color:rgba(255,255,255,.85);font-size:13.5px;border-bottom:1px dashed rgba(255,255,255,.15);">
-        <span style="position:absolute;left:0;color:#a8ffbe;">✔</span>お母さんへの声かけ方法も伝える
-      </li>
-      <li style="padding:7px 0 7px 22px;position:relative;color:rgba(255,255,255,.85);font-size:13.5px;">
-        <span style="position:absolute;left:0;color:#a8ffbe;">✔</span>次回までの宿題と目標を設定
-      </li>
-    </ul>
+  <!-- 内容② 練習動画 -->
+  <div class="naiyou-sec">
+    <div class="naiyou-num"><span>②</span> 内容 2</div>
+    <h3>個別練習メニュー動画</h3>
+    <p style="font-size:13px;color:var(--text-soft);margin-bottom:12px;">課題に合わせた練習を動画で分かりやすく</p>
+    <div class="photo-ph" style="aspect-ratio:9/16;max-height:260px;">📱⚽</div>
+    <p style="margin-top:14px;">レベル分析の結果をもとに、<span class="hl">お子さんだけの練習メニュー動画</span>を提供します。スマホで見ながら、いつでも・どこでも練習できます。</p>
+    <div class="hbox blue">
+      <p class="bold" style="color:var(--blue-deep);margin-bottom:8px;">⚽ こんな動画があります</p>
+      <ul style="list-style:none;padding:0;">
+        <li style="padding:5px 0 5px 22px;position:relative;font-size:13.5px;">
+          <span style="position:absolute;left:0;color:var(--blue-mid);">▶</span>トラップ練習
+        </li>
+        <li style="padding:5px 0 5px 22px;position:relative;font-size:13.5px;border-top:1px dashed var(--blue-pale);">
+          <span style="position:absolute;left:0;color:var(--blue-mid);">▶</span>ドリブル基礎
+        </li>
+        <li style="padding:5px 0 5px 22px;position:relative;font-size:13.5px;border-top:1px dashed var(--blue-pale);">
+          <span style="position:absolute;left:0;color:var(--blue-mid);">▶</span>ボールタッチ・感覚づくり
+        </li>
+        <li style="padding:5px 0 5px 22px;position:relative;font-size:13.5px;border-top:1px dashed var(--blue-pale);">
+          <span style="position:absolute;left:0;color:var(--blue-mid);">▶</span>パス・シュートの基礎フォーム
+        </li>
+      </ul>
+    </div>
+    <div class="emp" style="margin-top:14px;">
+      <p>「動画を見ながら練習すると、うちの子がすごく楽しそうで。コツが分かるのが嬉しいみたいです」</p>
+    </div>
   </div>
 
-  <div class="speech" style="background:rgba(255,255,255,.95);margin-top:20px;">
-    <p style="color:var(--text-mid);">「全国どこでも受けられるのが最高です。うちは田舎なので、こういうサービスを待っていました！」</p>
-    <p style="font-size:12px;color:var(--text-soft);margin-top:6px;">— 38歳 お母さん（小学3年生）</p>
+  <!-- 内容③ オンラインレッスン -->
+  <div class="naiyou-sec">
+    <div class="naiyou-num"><span>③</span> 内容 3</div>
+    <h3>個別オンラインレッスン</h3>
+    <p style="font-size:13px;color:var(--text-soft);margin-bottom:12px;">じゅんきが直接指導する月2回のマンツーマン</p>
+    <div class="photo-ph" style="aspect-ratio:9/16;max-height:260px;">📱🧑‍🏫</div>
+    <p style="margin-top:14px;">オンラインだからこそ、全国どこからでも参加OK。<span class="hl">じゅんきが直接お子さんを見て</span>、リアルタイムでアドバイスします。</p>
+    <div class="hbox blue">
+      <p class="bold" style="color:var(--blue-deep);margin-bottom:8px;">✔ レッスンの内容</p>
+      <ul style="list-style:none;padding:0;">
+        <li style="padding:6px 0 6px 22px;position:relative;font-size:13.5px;">
+          <span style="position:absolute;left:0;color:var(--blue-mid);font-weight:700;">▶</span>動きを見てリアルタイムで修正
+        </li>
+        <li style="padding:6px 0 6px 22px;position:relative;font-size:13.5px;border-top:1px dashed var(--blue-pale);">
+          <span style="position:absolute;left:0;color:var(--blue-mid);font-weight:700;">▶</span>その日の課題に合わせたメニューを提案
+        </li>
+        <li style="padding:6px 0 6px 22px;position:relative;font-size:13.5px;border-top:1px dashed var(--blue-pale);">
+          <span style="position:absolute;left:0;color:var(--blue-mid);font-weight:700;">▶</span>お母さんへの声かけ方法も伝える
+        </li>
+        <li style="padding:6px 0 6px 22px;position:relative;font-size:13.5px;border-top:1px dashed var(--blue-pale);">
+          <span style="position:absolute;left:0;color:var(--blue-mid);font-weight:700;">▶</span>次回までの宿題と目標を設定
+        </li>
+      </ul>
+    </div>
+    <div class="speech" style="margin-top:14px;">
+      <p>「全国どこでも受けられるのが最高です。うちは田舎なので、こういうサービスを待っていました！」</p>
+      <p style="font-size:12px;color:var(--text-soft);margin-top:6px;">— 38歳 お母さん（小学3年生）</p>
+    </div>
+  </div>
+
+  <!-- 内容セクション フッター -->
+  <div style="padding:16px 18px 28px;text-align:center;">
+    <p style="font-size:13px;color:var(--blue-mid);font-weight:700;">①〜③がすべてセットで含まれています ⚽</p>
   </div>
 </div>
 
@@ -706,45 +767,98 @@ p:last-child { margin-bottom: 0; }
 </div>
 
 <!-- ═══════════════════════════════════════
-     FAQ
+     FAQ — アコーディオン
 ═══════════════════════════════════════ -->
 <section style="background:var(--white);">
   <div class="lbl">よくある質問</div>
   <h2>お母さんから<br>よくいただくご質問 🙋</h2>
 
   <div class="faq-item">
-    <div class="faq-q"><div class="faq-qi">Q</div><span>オンラインで本当に上手くなりますか？</span></div>
-    <p class="faq-a">なります！実際に多くのお子さんが試合でのプレーが変わったと報告をいただいています。むしろ個別に見てもらえるオンラインの方が、チーム練習より成長が早いケースも多いです。</p>
+    <button class="faq-toggle" onclick="toggleFaq(this)">
+      <div class="faq-qi">Q</div>
+      <span class="faq-q-text">オンラインで本当に上手くなりますか？</span>
+      <div class="faq-arrow">▼</div>
+    </button>
+    <div class="faq-body">
+      <p class="faq-a">なります！実際に多くのお子さんが試合でのプレーが変わったと報告をいただいています。むしろ個別に見てもらえるオンラインの方が、チーム練習より成長が早いケースも多いです。</p>
+    </div>
   </div>
 
   <div class="faq-item">
-    <div class="faq-q"><div class="faq-qi">Q</div><span>全くの初心者でも大丈夫ですか？</span></div>
-    <p class="faq-a">もちろんです！まったく経験がないお子さんも大歓迎です。レベル分析からスタートするので、その子に合ったところから始められます。</p>
+    <button class="faq-toggle" onclick="toggleFaq(this)">
+      <div class="faq-qi">Q</div>
+      <span class="faq-q-text">全くの初心者でも大丈夫ですか？</span>
+      <div class="faq-arrow">▼</div>
+    </button>
+    <div class="faq-body">
+      <p class="faq-a">もちろんです！まったく経験がないお子さんも大歓迎です。レベル分析からスタートするので、その子に合ったところから始められます。</p>
+    </div>
   </div>
 
   <div class="faq-item">
-    <div class="faq-q"><div class="faq-qi">Q</div><span>女の子でも参加できますか？</span></div>
-    <p class="faq-a">はい、女の子も多く参加しています。女の子ならではの成長ペースを大切にした指導をしています。</p>
+    <button class="faq-toggle" onclick="toggleFaq(this)">
+      <div class="faq-qi">Q</div>
+      <span class="faq-q-text">女の子でも参加できますか？</span>
+      <div class="faq-arrow">▼</div>
+    </button>
+    <div class="faq-body">
+      <p class="faq-a">はい、女の子も多く参加しています。女の子ならではの成長ペースを大切にした指導をしています。</p>
+    </div>
   </div>
 
   <div class="faq-item">
-    <div class="faq-q"><div class="faq-qi">Q</div><span>何歳から参加できますか？</span></div>
-    <p class="faq-a">小学生のお子さんを中心に受け付けています。詳しくはLINEでご相談ください。</p>
+    <button class="faq-toggle" onclick="toggleFaq(this)">
+      <div class="faq-qi">Q</div>
+      <span class="faq-q-text">何歳から参加できますか？</span>
+      <div class="faq-arrow">▼</div>
+    </button>
+    <div class="faq-body">
+      <p class="faq-a">小学生のお子さんを中心に受け付けています。詳しくはLINEでご相談ください。</p>
+    </div>
   </div>
 
   <div class="faq-item">
-    <div class="faq-q"><div class="faq-qi">Q</div><span>お試しだけで終わりにできますか？</span></div>
-    <p class="faq-a">はい、無理な勧誘は一切しません。30日間の返金保証もあるので、安心してお試しください。</p>
+    <button class="faq-toggle" onclick="toggleFaq(this)">
+      <div class="faq-qi">Q</div>
+      <span class="faq-q-text">お試しだけで終わりにできますか？</span>
+      <div class="faq-arrow">▼</div>
+    </button>
+    <div class="faq-body">
+      <p class="faq-a">はい、無理な勧誘は一切しません。30日間の返金保証もあるので、安心してお試しください。</p>
+    </div>
   </div>
 
   <div class="faq-item">
-    <div class="faq-q"><div class="faq-qi">Q</div><span>サポートはありますか？</span></div>
-    <p class="faq-a">LINEで随時サポートしています。レッスン以外でも気になることがあればいつでもご相談いただけます。</p>
+    <button class="faq-toggle" onclick="toggleFaq(this)">
+      <div class="faq-qi">Q</div>
+      <span class="faq-q-text">サポートはありますか？</span>
+      <div class="faq-arrow">▼</div>
+    </button>
+    <div class="faq-body">
+      <p class="faq-a">LINEで随時サポートしています。レッスン以外でも気になることがあればいつでもご相談いただけます。</p>
+    </div>
   </div>
 
   <div class="faq-item">
-    <div class="faq-q"><div class="faq-qi">Q</div><span>途中でやめることはできますか？</span></div>
-    <p class="faq-a">はい、いつでも退会できます。長期の縛りや違約金などは一切ありません。</p>
+    <button class="faq-toggle" onclick="toggleFaq(this)">
+      <div class="faq-qi">Q</div>
+      <span class="faq-q-text">途中でやめることはできますか？</span>
+      <div class="faq-arrow">▼</div>
+    </button>
+    <div class="faq-body">
+      <p class="faq-a">はい、いつでも退会できます。長期の縛りや違約金などは一切ありません。</p>
+    </div>
+  </div>
+
+  <div class="faq-item" style="border-bottom:none;">
+    <button class="faq-toggle" onclick="toggleFaq(this)">
+      <div class="faq-qi">Q</div>
+      <span class="faq-q-text">ネット環境があれば受講できますか？</span>
+      <div class="faq-arrow">▼</div>
+    </button>
+    <div class="faq-body">
+      <p class="faq-a">はい、スマホ・タブレット・PCがあれば全国どこからでも参加できます。特別なソフトのインストールは不要です。</p>
+    </div>
   </div>
 </section>
 
@@ -823,6 +937,21 @@ p:last-child { margin-bottom: 0; }
   <span class="sticky-txt">⚽ 先着15名様限定</span>
   <a href="#" class="sticky-btn">今すぐ参加する</a>
 </div>
+<!-- FAQ ACCORDION JS -->
+<script>
+function toggleFaq(btn) {
+  var item = btn.parentElement;
+  var isOpen = item.classList.contains('open');
+  // Close all
+  document.querySelectorAll('.faq-item.open').forEach(function(el) {
+    el.classList.remove('open');
+  });
+  // Open clicked if it was closed
+  if (!isOpen) {
+    item.classList.add('open');
+  }
+}
+</script>
 
 </body>
 </html>
